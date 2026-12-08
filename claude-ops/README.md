@@ -61,3 +61,5 @@ claude                 # "is my lab up?"
 
 ## Screenshots
 <!-- Proxmox summary for CT 103, `claude --version` over SSH -->
+**Remote Control live on CT 103:** Claude Code running as `ops` inside tmux, connected and reachable from the Claude app anywhere. (Environment link redacted.)
+<img width="2559" height="1439" alt="Screenshot 2026-12-08 031126" src="https://github.com/user-attachments/assets/ec7fdaa6-af75-45b6-be9a-7cbbfd3a2c30" />
