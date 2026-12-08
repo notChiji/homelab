@@ -73,4 +73,11 @@ listening on that port. The host is up; the service isn't.
 - Heartbeat monitor for n8n itself.
 
 ## Screenshots
-<!-- n8n workflow canvas, DOWN alert, RECOVERED alert -->
+
+**Test alerts on my phone:**
+
+| 🚨 DOWN (01:31) | ✅ RECOVERED (01:36) |
+|---|---|
+| <img src="./screenshots/down-alert.jpg" alt="DOWN: Homepage push notification" width="400"> | <img src="./screenshots/recovered-alert.jpg" alt="RECOVERED: Homepage push notification" width="400"> |
+
+<!-- n8n workflow canvas and Executions tab go here -->
