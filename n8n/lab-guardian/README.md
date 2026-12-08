@@ -82,7 +82,7 @@ listening on that port. The host is up; the service isn't.
 
 **Lab Guardian Executions & Editor:**
 
-<img width="1918" height="925" alt="image" src="https://github.com/user-attachments/assets/bc0feaae-1462-4b80-b560-510fbf1962a3" />
-<img width="1919" height="889" alt="image" src="https://github.com/user-attachments/assets/9adbaaa4-7859-4eb8-b3db-d71d72f8321f" />
+**Executions tab:** every scheduled run, one every 5 minutes, all successful. <img width="1918" height="925" alt="image" src="https://github.com/user-attachments/assets/bc0feaae-1462-4b80-b560-510fbf1962a3" />
+**The workflow:** Every 5 minutes → Targets → Check service → Evaluate (2-strike) → Send ntfy. <img width="1919" height="889" alt="image" src="https://github.com/user-attachments/assets/9adbaaa4-7859-4eb8-b3db-d71d72f8321f" />
 
 <!-- n8n workflow canvas and Executions tab go here -->
