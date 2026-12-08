@@ -104,4 +104,4 @@ which checks it every 5 minutes and pushes an alert to my phone if it goes down.
   LXC's limit. Disk usage was correct.
 
 ## Screenshots
-<!-- Dashboard screenshot goes here -->
+<img width="2559" height="1042" alt="Screenshot 2026-12-08 012711" src="https://github.com/user-attachments/assets/e4632fda-4d3a-4a1c-b42a-a0fd9429310a" />
