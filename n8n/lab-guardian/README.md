@@ -79,5 +79,6 @@ listening on that port. The host is up; the service isn't.
 | 🚨 DOWN (01:31) | ✅ RECOVERED (01:36) |
 |---|---|
 | <img src="./screenshots/down-alert.jpg" alt="DOWN: Homepage push notification" width="400"> | <img src="./screenshots/recovered-alert.jpg" alt="RECOVERED: Homepage push notification" width="400"> |
+<img width="1919" height="889" alt="image" src="https://github.com/user-attachments/assets/9adbaaa4-7859-4eb8-b3db-d71d72f8321f" />
 
 <!-- n8n workflow canvas and Executions tab go here -->
