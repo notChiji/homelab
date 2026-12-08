@@ -80,7 +80,8 @@ listening on that port. The host is up; the service isn't.
 |---|---|
 | <img src="./screenshots/down-alert.jpg" alt="DOWN: Homepage push notification" width="400"> | <img src="./screenshots/recovered-alert.jpg" alt="RECOVERED: Homepage push notification" width="400"> |
 
-**Lab Guardian Executions & Editor**
+**Lab Guardian Executions & Editor:**
+
 <img width="1918" height="925" alt="image" src="https://github.com/user-attachments/assets/bc0feaae-1462-4b80-b560-510fbf1962a3" />
 <img width="1919" height="889" alt="image" src="https://github.com/user-attachments/assets/9adbaaa4-7859-4eb8-b3db-d71d72f8321f" />
 
