@@ -1,50 +1,63 @@
-# 🖥️ homelab
+# claude-ops — Always-On Claude Code Box
 
-My self-hosted home lab, built to learn networking, Linux, and security hands-on.
-Everything runs on one Dell OptiPlex with Proxmox VE, split into small LXC containers
-so each service is isolated and easy to rebuild.
+Deployed: December 8, 2026
 
-## Hardware
-| Device | Role |
+## Overview
+A small, always-on container that runs [Claude Code](https://claude.com/claude-code),
+an AI coding agent that works in the terminal. Because it lives on the lab server
+instead of my workstation, I can reach it from anywhere over Tailscale and ask it
+to check on or fix the lab, even when my PC is off.
+
+## Setup
+| Item | Value |
 |---|---|
-| Dell OptiPlex 3070 | Proxmox VE 9 hypervisor (`pve.chiji.lab`) |
-| TP-Link Archer AX55 (AX3000) | Router, DHCP, address reservations |
+| Container | CT 103, Debian 12 LXC, unprivileged, starts on boot |
+| Resources | 2 cores, 2 GB RAM, 512 MB swap, 8 GB disk |
+| Features | `nesting=1` (systemd needs it in unprivileged containers). No `keyctl`, since there's no Docker here |
+| IP | Static 192.168.1.14/24 |
+| User | `ops`, a normal user with no password and no sudo |
+| Login | SSH key only. Root has no password |
+| Remote access | Through the Proxmox host's Tailscale subnet route |
 
-## Network Plan
-| Range | Purpose |
-|---|---|
-| 192.168.1.1 | Router |
-| 192.168.1.2 – .50 | Static zone (servers) |
-| 192.168.1.51 – .253 | DHCP (client devices) |
-
-## Architecture
-```
-OptiPlex · Proxmox VE (192.168.1.10) · Tailscale subnet router
-├── CT 100 · AdGuard Home       192.168.1.11       DNS filtering for the whole network
-├── CT 101 · Homepage (Docker)  192.168.1.12:3000  Lab dashboard
-├── CT 102 · n8n (Docker)       192.168.1.13:5678  "JARVIS" automation hub
-│   └── Lab Guardian workflow   uptime checks → push alerts to my phone
-└── CT 103 · claude-ops         192.168.1.14       Claude Code, always-on admin box
+```bash
+pct create 103 local:vztmpl/debian-12-standard_12.12-1_amd64.tar.zst \
+  --hostname claude-ops --unprivileged 1 --features nesting=1 \
+  --cores 2 --memory 2048 --swap 512 --rootfs local-lvm:8 \
+  --net0 name=eth0,bridge=vmbr0,firewall=1,ip=192.168.1.14/24,gw=192.168.1.1 \
+  --ostype debian --onboot 1
+pct start 103
 ```
 
-## Services
-| Service | Where | Status | Docs |
-|---|---|---|---|
-| Proxmox VE | 192.168.1.10:8006 | ✅ Live | — |
-| Tailscale (subnet router) | Proxmox host | ✅ Live | — |
-| AdGuard Home | CT 100 · 192.168.1.11 | ✅ Live | [adguard-home](./adguard-home) |
-| Homepage | CT 101 · 192.168.1.12:3000 | ✅ Live | [homepage](./homepage) |
-| n8n ("JARVIS") | CT 102 · 192.168.1.13:5678 | ✅ Live | [n8n](./n8n) |
-| Lab Guardian | Workflow on n8n | ✅ Live | [n8n/lab-guardian](./n8n/lab-guardian) |
-| claude-ops | CT 103 · 192.168.1.14 | ✅ Live | [claude-ops](./claude-ops) |
-| Grafana + Prometheus | — | 🔜 Planned | — |
-| Wazuh | — | 🔜 Planned | — |
+Claude Code was installed for the `ops` user with the native installer, which
+keeps itself updated:
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
 
-## Principles
-- **Nothing is exposed to the internet.** No router port forwarding. Remote access is only
-  through Tailscale, using the Proxmox host as a subnet router for `192.168.1.0/24`.
-- **Unprivileged containers everywhere.** Root inside a container is not root on the host.
-- **Least privilege.** Services only get the access they need (for example, no Docker socket
-  mounts, and Claude Code runs as a normal user).
-- **Snapshot before changes.** Existing containers are snapshotted before any new build.
-- **Secrets stay out of this repo.** Keys, passwords, and alert topics are kept locally.
+## Security Decisions
+- **Its own container, not the Proxmox host.** Claude Code can run commands. On the
+  host, one mistake could stop or delete every container. In CT 103, the worst case
+  is breaking CT 103.
+- **Runs as a normal user.** `ops` has no sudo, which limits what any command can do.
+  Giving it sudo later would be a deliberate trade-off.
+- **No Tailscale inside the container.** The host's subnet route already reaches
+  192.168.1.14, so a second Tailscale install would only add attack surface.
+- **No secrets in chat.** The Claude login code is entered only in the SSH session.
+
+## Lessons Learned
+- **Windows line endings break SSH keys.** PowerShell pipes text with CRLF line
+  endings, so `pct create` rejected the public key because of a stray `\r`. Passing
+  the key text directly fixed it.
+- **Check before you build.** Before creating anything, the build confirmed that
+  ID 103 and 192.168.1.14 were free (no ping reply, ARP entry `INCOMPLETE`).
+- Nothing was left half-created after the failed attempts, and CT 100–102 were
+  never touched.
+
+## Usage
+```bash
+ssh ops@192.168.1.14   # from anywhere on my tailnet
+claude                 # "is my lab up?"
+```
+
+## Screenshots
+<!-- Proxmox summary for CT 103, `claude --version` over SSH -->
