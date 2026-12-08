@@ -93,3 +93,4 @@ docker compose pull && docker compose up -d   # upgrade (data persists in the vo
 
 ## Screenshots
 <!-- Workflow list / editor screenshot goes here -->
+<img width="2559" height="1039" alt="image" src="https://github.com/user-attachments/assets/b89db81d-0ac4-4ff8-80bc-fc03da5c72ca" />
